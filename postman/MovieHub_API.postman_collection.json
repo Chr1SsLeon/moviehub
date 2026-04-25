@@ -1,0 +1,357 @@
+{
+  "info": {
+    "name": "MovieHub API",
+    "description": "Coleccion para probar login y CRUD del backend de MovieHub.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5050/api"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "contentId",
+      "value": ""
+    },
+    {
+      "key": "reviewId",
+      "value": ""
+    },
+    {
+      "key": "recommendationId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Health",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "2. Login admin",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const response = pm.response.json();",
+              "if (response.token) {",
+              "  pm.collectionVariables.set('token', response.token);",
+              "}"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@moviehub.test\",\n  \"password\": \"moviehub123\"\n}"
+        },
+        "url": "{{baseUrl}}/auth/login"
+      }
+    },
+    {
+      "name": "3. Contents",
+      "item": [
+        {
+          "name": "Listar contenidos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/contents"
+          }
+        },
+        {
+          "name": "Crear pelicula",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.data && response.data._id) {",
+                  "  pm.collectionVariables.set('contentId', response.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Dune: Part Two\",\n  \"type\": \"Película\",\n  \"genre\": \"Ciencia Ficción\",\n  \"year\": \"2024\",\n  \"rating\": 8.5,\n  \"synopsis\": \"Paul Atreides une fuerzas con los Fremen para enfrentar al imperio y cumplir su destino.\",\n  \"imageUrl\": \"/images/hero-bg.jpg\",\n  \"isTop10\": false,\n  \"rank\": null\n}"
+            },
+            "url": "{{baseUrl}}/contents"
+          }
+        },
+        {
+          "name": "Obtener pelicula creada",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/contents/{{contentId}}"
+          }
+        },
+        {
+          "name": "Actualizar pelicula",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 9.1,\n  \"isTop10\": true,\n  \"rank\": 6\n}"
+            },
+            "url": "{{baseUrl}}/contents/{{contentId}}"
+          }
+        },
+        {
+          "name": "Eliminar pelicula",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/contents/{{contentId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Reviews",
+      "item": [
+        {
+          "name": "Listar reseñas",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/reviews"
+          }
+        },
+        {
+          "name": "Crear reseña",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.data && response.data._id) {",
+                  "  pm.collectionVariables.set('reviewId', response.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"content\": \"{{contentId}}\",\n  \"author\": \"Omar\",\n  \"score\": 9,\n  \"comment\": \"Excelente recomendación para ver este fin de semana.\"\n}"
+            },
+            "url": "{{baseUrl}}/reviews"
+          }
+        },
+        {
+          "name": "Actualizar reseña",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"score\": 10,\n  \"comment\": \"Actualizado desde Postman.\"\n}"
+            },
+            "url": "{{baseUrl}}/reviews/{{reviewId}}"
+          }
+        },
+        {
+          "name": "Eliminar reseña",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/reviews/{{reviewId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Recommendations",
+      "item": [
+        {
+          "name": "Listar solicitudes",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/recommendations"
+          }
+        },
+        {
+          "name": "Crear solicitud publica",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const response = pm.response.json();",
+                  "if (response.data && response.data._id) {",
+                  "  pm.collectionVariables.set('recommendationId', response.data._id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"format\": \"Película\",\n  \"genre\": \"Drama\",\n  \"mood\": \"Para pensar\",\n  \"suggestedTitle\": \"El Padrino\",\n  \"notes\": \"Solicitud creada desde Postman.\"\n}"
+            },
+            "url": "{{baseUrl}}/recommendations"
+          }
+        },
+        {
+          "name": "Actualizar solicitud",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Actualizado desde Postman.\"\n}"
+            },
+            "url": "{{baseUrl}}/recommendations/{{recommendationId}}"
+          }
+        },
+        {
+          "name": "Eliminar solicitud",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "url": "{{baseUrl}}/recommendations/{{recommendationId}}"
+          }
+        }
+      ]
+    }
+  ]
+}

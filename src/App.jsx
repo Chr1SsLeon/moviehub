@@ -5,6 +5,7 @@ import Inicio from './pages/Inicio';
 import Catalogo from './pages/Catalogo';
 import Top10 from './pages/Top10';
 import Recomendador from './pages/Recomendador';
+import AdminBackend from './pages/AdminBackend';
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
             <Route path="/catalogo" element={<Catalogo />} />
             <Route path="/top10" element={<Top10 />} />
             <Route path="/recomendador" element={<Recomendador />} />
+            <Route path="/backend" element={<AdminBackend />} />
           </Routes>
         </main>
         <Footer />

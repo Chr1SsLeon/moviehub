@@ -11,6 +11,7 @@ const Navbar = () => {
         { name: 'Catálogo', path: '/catalogo' },
         { name: 'Top 10', path: '/top10' },
         { name: 'Recomendador', path: '/recomendador' },
+        { name: 'Backend', path: '/backend' },
     ];
 
     const isActive = (path) => location.pathname === path;

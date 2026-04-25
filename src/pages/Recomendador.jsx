@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Sparkles } from 'lucide-react';
+import { recommendationApi } from '../services/api';
 
 const Recomendador = () => {
     const [formData, setFormData] = useState({
@@ -10,10 +11,14 @@ const Recomendador = () => {
 
     const [submitted, setSubmitted] = useState(false);
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
         setSubmitted(true);
-        // En un caso real, aquí se haría la lógica para buscar la recomendación
+        const suggestedTitle = formData.format === 'Película' ? 'Interstellar' : 'Breaking Bad';
+
+        recommendationApi
+            .create({ ...formData, suggestedTitle })
+            .catch(() => null);
     };
 
     const handleChange = (e) => {

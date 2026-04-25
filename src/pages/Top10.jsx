@@ -1,17 +1,7 @@
 import { Trophy, Star } from 'lucide-react';
+import { getTop10Data } from '../data/catalogData';
 
-const top10Data = [
-    { rank: 1, title: 'Breaking Bad', type: 'Serie', year: '2008', rating: '9.5', imageUrl: '/images/breaking_bad.jpg', desc: 'La máxima obra maestra de la televisión moderna.' },
-    { rank: 2, title: 'El Padrino', type: 'Película', year: '1972', rating: '9.2', imageUrl: '/images/el_padrino.jpg', desc: 'Un clásico intemporal que definió el género criminal.' },
-    { rank: 3, title: 'Interstellar', type: 'Película', year: '2014', rating: '8.6', imageUrl: '/images/interstellar.jpg', desc: 'Una epopeya espacial visualmente deslumbrante.' },
-    { rank: 4, title: 'Succession', type: 'Serie', year: '2018', rating: '8.8', imageUrl: '/images/succession.jpg', desc: 'Drama corporativo afilado y brillante.' },
-    { rank: 5, title: 'El Caballero de la Noche', type: 'Película', year: '2008', rating: '9.0', imageUrl: '/images/batman.jpg', desc: 'La película de superhéroes que trascendió el género.' },
-    { rank: 6, title: 'The Wire', type: 'Serie', year: '2002', rating: '9.3', imageUrl: '/images/the_wire.jpg', desc: 'La representación más cruda de Baltimore.' },
-    { rank: 7, title: 'Pulp Fiction', type: 'Película', year: '1994', rating: '8.9', imageUrl: '/images/pulp_fiction.jpg', desc: 'Quentin Tarantino en su máxima expresión.' },
-    { rank: 8, title: 'Los Soprano', type: 'Serie', year: '1999', rating: '9.2', imageUrl: '/images/sopranos.jpg', desc: 'El origen de la edad de oro de la televisión.' },
-    { rank: 9, title: 'Parasite', type: 'Película', year: '2019', rating: '8.5', imageUrl: '/images/parasite.jpg', desc: 'Una sátira social magistral y ganadora del Oscar.' },
-    { rank: 10, title: 'Better Call Saul', type: 'Serie', year: '2015', rating: '8.9', imageUrl: '/images/better_call_saul.jpg', desc: 'El spin-off que logró alcanzar (o superar) a su predecesor.' },
-];
+const top10Data = getTop10Data();
 
 const Top10 = () => {
     return (
